@@ -1,0 +1,21 @@
+name: SSH Server
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Update
+      run: sudo apt update
+
+    - name: Install tmate
+      run: sudo apt install tmate -y
+
+    - name: Start SSH session
+      run: |
+        tmate -S /tmp/tmate.sock new-session -d
+        tmate -S /tmp/tmate.sock wait tmate-ready
+        tmate -S /tmp/tmate.sock display -p '#{tmate_ssh}'
+        sleep 21600
